@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Job Notifications</title>
+</head>
+
+<body>
+
+    <h2>Available Job Notifications</h2>
+
+    <a href="{% url 'add_job' %}">Add New Job</a>
+
+    <br><br>
+
+    <table border="1">
+
+        <thead>
+            <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Location</th>
+                <th>Skills</th>
+                <th>Experience</th>
+                <th>Salary (LPA)</th>
+                <th>Deadline</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for job in jobs %}
+
+
+            <tr>
+                <td>{{ job.title }}</td>
+                <td>{{ job.company }}</td>
+                <td>{{ job.location }}</td>
+                <td>{{ job.skills }}</td>
+                <td>{{ job.experience }}</td>
+                <td>{{ job.salary }}</td>
+                <td>{{ job.deadline }}</td>
+                <td>{{ job.description }}</td>
+                <td>
+                    <a href="{% url 'update_job' job.id %}">
+                        Update Job
+                    </a>
+                </td>
+                <td>
+                    <a href="{% url 'delete_job' job.id %}"
+                        onclick="return confirm('Are you sure you want to delete this job?')">
+                        Delete Job
+                    </a>
+                </td>
+
+            </tr>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="8">No job notifications available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Job Details</title>
+</head>
+
+<body>
+
+    <h1>Job Details</h1>
+
+    <h3>{{ job.title }}</h3>
+
+    <p>Company: {{ job.company }}</p>
+    <p>Location: {{ job.location }}</p>
+    <p>Skills: {{ job.skills }}</p>
+    <p>Experience: {{ job.experience }}</p>
+    <p>Salary: {{ job.salary }} LPA</p>
+    <p>Deadline: {{ job.deadline }}</p>
+    <p>Description: {{ job.description }}</p>
+
+    <a href="{% url 'show_jobs' %}">Back to Jobs</a>
+
+</body>
+
+</html>

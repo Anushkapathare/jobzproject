@@ -1,52 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title>Jobz</title>
-    <style>
-        body {
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f5f5f5;
-            font-family: Arial, sans-serif;
-        }
-
-        .card {
-            background: #d1007f;
-            color: white;
-            width: 400px;
-            padding: 50px;
-            text-align: center;
-            border-radius: 20px;
-        }
-
-        h1 {
-            font-size: 36px;
-        }
-
-        button {
-            padding: 12px 25px;
-            margin: 10px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Jobz</title>
 </head>
 
 <body>
 
-    <div class="card">
-        <h1>Welcome to Jobz</h1>
-        <p>Find your next opportunity</p>
+    <h1>Welcome to Jobz</h1>
 
-        <button>Sign Up</button>
-        <button>Sign In</button>
-    </div>
+    <h3>Where you meet your first job!</h3>
+
+    <center>
+
+        <h5>If new user:</h5>
+        <a href="{% url 'signup' %}">Sign Up</a>
+
+        <h5>If existing user:</h5>
+        <a href="{% url 'signin' %}">Sign In</a>
+
+    </center>
 
 </body>
 

@@ -1,0 +1,225 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Seeker Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'delivery1/jobseeker_home.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Welcome Header -->
+
+        <div class="header">
+
+            <div>
+                <h1>Welcome, {{ customer.username }}!</h1>
+
+                <p>
+                    Explore job alerts and track your career opportunities
+                </p>
+            </div>
+
+            <div class="nav-buttons">
+
+                <a href="#">SAVED JOBS</a>
+
+                <a href="#">MY APPLICATIONS</a>
+
+                <a href="{% url 'signout' %}" class="logout">
+                    LOG OUT
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Search and Filter Section -->
+
+        <div class="search-box">
+
+            <h2>Search & Filter Job Notifications</h2>
+
+            <form method="GET">
+
+                <div class="search-grid">
+
+                    <div class="field">
+                        <label>Search Title / Company:</label>
+
+                        <input type="text" name="search" placeholder="e.g. Python, Infosys, Frontend...">
+                    </div>
+
+
+                    <div class="field">
+                        <label>Location:</label>
+
+                        <input type="text" name="location" placeholder="e.g. Bangalore, Remote, Pune...">
+                    </div>
+
+
+                    <div class="field">
+                        <label>Required Skills:</label>
+
+                        <input type="text" name="skills" placeholder="e.g. Django, SQL, React...">
+                    </div>
+
+
+                    <div class="field">
+                        <label>Experience:</label>
+
+                        <input type="text" name="experience" placeholder="e.g. 0-2 years, 3+ years...">
+                    </div>
+
+
+                    <div class="field">
+                        <label>Employment Type:</label>
+
+                        <select name="employment_type">
+
+                            <option value="">All Employment Types</option>
+
+                            <option value="Full-Time">Full-Time</option>
+
+                            <option value="Part-Time">Part-Time</option>
+
+                            <option value="Internship">Internship</option>
+
+                            <option value="Remote">Remote</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="search-btn">
+                    Search Jobs
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Latest Job Notifications -->
+
+        <div class="jobs-section">
+
+            <h2>
+                Latest Job Notifications ({{ jobs|length }})
+            </h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>JOB TITLE & COMPANY</th>
+                            <th>ROLE & SKILLS</th>
+                            <th>LOCATION</th>
+                            <th>EXPERIENCE & SALARY</th>
+                            <th>DEADLINE</th>
+                            <th>OPERATIONS</th>
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% for job in jobs %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ job.title }}</strong>
+
+                                <br><br>
+
+                                {{ job.company }}
+                            </td>
+
+
+                            <td>
+                                {{ job.title }}
+
+                                <br><br>
+
+                                Skills: {{ job.skills }}
+                            </td>
+
+
+                            <td>
+                                {{ job.location }}
+                            </td>
+
+
+                            <td>
+                                {{ job.experience }}
+
+                                <br><br>
+
+                                ₹{{ job.salary }}
+                            </td>
+
+
+                            <td>
+                                {{ job.deadline }}
+                            </td>
+
+
+                            <td>
+
+                                <a href="{% url 'job_details' job.id customer.username %}" class="action-btn view">
+                                    View Details
+                                </a>
+
+                                <br>
+
+                                <a href="{% url 'save_job' job.id customer.username %}" class="action-btn save">
+                                    Save Job
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty">
+                                No jobs available currently.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

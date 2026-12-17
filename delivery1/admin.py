@@ -1,7 +1,6 @@
 from django.contrib import admin
-from delivery1.models import User,Company
+from delivery1.models import Customer, Company, JobNotification
 
-admin.site.register(User)
+admin.site.register(Customer)
 admin.site.register(Company)
-
-# Register your models here.
+admin.site.register(JobNotification)
